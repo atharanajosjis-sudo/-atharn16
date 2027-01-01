@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Atha</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #08060f;
+      --fg: #f0eef5;
+      --dim: #7a7588;
+      --border: rgba(240, 238, 245, 0.1);
+      --accent: #8b5cf6;
+      --accent-2: #22d3ee;
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-strong: rgba(255, 255, 255, 0.08);
+      --sans: "Inter", -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .auth-wrap {
+      width: 100%;
+      max-width: 420px;
+      animation: fadeUp 0.5s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .auth-card {
+      padding: 32px;
+      background: rgba(14, 10, 26, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .auth-brand span:last-child span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .auth-head { text-align: center; margin-bottom: 24px; }
+    .auth-head h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .auth-head p { color: var(--dim); font-size: 13px; }
+
+    .google-btn-wrap {
+      display: flex;
+      justify-content: center;
+      min-height: 44px;
+      margin-bottom: 8px;
+    }
+
+    .auth-note {
+      font-size: 12px;
+      text-align: center;
+      min-height: 16px;
+      margin-top: 8px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--fg);
+      font-family: inherit;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { background: var(--glass-strong); transform: translateY(-2px); }
+    .btn-ghost.full { width: 100%; }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--dim);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .auth-foot {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+    .auth-foot a { color: var(--accent-2); text-decoration: none; }
+
+    .google-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f1f1f;
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .google-btn:hover {
+      background: #f7f8f8;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transform: translateY(-1px);
+    }
+    .google-btn:active { transform: translateY(0) scale(0.98); }
+
+    @media (max-width: 480px) {
+      .auth-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+
+      <div class="auth-brand">
+        <span class="brand-mark">A</span>
+        <span>Atha<span>.</span></span>
+      </div>
+
+      <div class="auth-head">
+        <h1>Masuk dulu, yuk!</h1>
+        <p>Login dengan Google untuk mengakses website Atha.</p>
+      </div>
+
+      <div id="googleBtn" class="google-btn-wrap"></div>
+
+      <p class="auth-note" id="authNote"></p>
+
+      <div class="auth-divider"><span>atau</span></div>
+
+      <button class="btn-ghost full" id="guestBtn">
+        Lanjut sebagai tamu
+      </button>
+
+      <p class="auth-foot">
+        Dengan masuk, kamu setuju dengan <a href="#">Syarat & Ketentuan</a> kami.
+      </p>
+
+    </div>
+  </div>
+
+  <script type="module">
+    // ===== FIREBASE CONFIG =====
+    const firebaseConfig = {
+      apiKey: "AIzaSyCoWumtsqwtRa8GSBw_hw3M6UibtLu5QxM",
+      authDomain: "desain-web-9c785.firebaseapp.com",
+      projectId: "desain-web-9c785",
+      storageBucket: "desain-web-9c785.firebasestorage.app",
+      messagingSenderId: "1019832535506",
+      appId: "1:1019832535506:web:0db9d2edc3adf344ece00b",
+      measurementId: "G-VFRC7SH3CJ",
+    };
+
+    // ===== IMPORT =====
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    // ===== INIT =====
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    const googleBtnWrap = document.getElementById("googleBtn");
+    const authNote = document.getElementById("authNote");
+    const guestBtn = document.getElementById("guestBtn");
+
+    // ===== KALAU SUDAH LOGIN, LANGSUNG KE INDEX =====
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.location.href = "index.html";
+      }
+    });
+
+    // ===== RENDER TOMBOL GOOGLE =====
+    googleBtnWrap.innerHTML = `
+      <button id="googleLoginBtn" class="google-btn">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+          <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+          <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.6 39.6 16.3 44 24 44z"/>
+          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+        </svg>
+        Masuk dengan Google
+      </button>
+    `;
+
+    // ===== KLIK GOOGLE =====
+    document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+      try {
+        authNote.textContent = "Membuka popup Google...";
+        authNote.style.color = "var(--dim)";
+
+        const result = await signInWithPopup(auth, provider);
+        const user = result.user;
+
+        localStorage.setItem("atha_user", JSON.stringify({
+          name: user.displayName,
+          email: user.email,
+          picture: user.photoURL,
+          uid: user.uid,
+        }));
+
+        window.location.href = "index.html";
+      } catch (error) {
+        console.error("Login gagal:", error);
+        authNote.textContent = "Login gagal: " + error.message;
+        authNote.style.color = "#ff6b6b";
+      }
+    });
+
+    // ===== GUEST =====
+    guestBtn.addEventListener("click", () => {
+      localStorage.setItem("atha_user", JSON.stringify({
+        name: "Tamu",
+        email: "",
+        picture: "",
+        uid: "guest",
+        guest: true,
+      }));
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
